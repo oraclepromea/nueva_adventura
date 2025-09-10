@@ -478,3 +478,309 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+
+// Loading Screen Management
+document.addEventListener('DOMContentLoaded', () => {
+    // Show loading screen
+    const loadingScreen = document.querySelector('.loading-screen');
+    if (loadingScreen) {
+        // Hide loading screen after content loads
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                loadingScreen.style.opacity = '0';
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                }, 500);
+            }, 1000); // Minimum loading time for better UX
+        });
+    }
+});
+
+// FAQ Accordion Functionality
+document.addEventListener('DOMContentLoaded', () => {
+    const faqItems = document.querySelectorAll('.faq-item');
+    
+    faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        
+        question.addEventListener('click', () => {
+            const isActive = item.classList.contains('active');
+            
+            // Close all FAQ items
+            faqItems.forEach(faqItem => {
+                faqItem.classList.remove('active');
+            });
+            
+            // If item wasn't active, open it
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        });
+    });
+});
+
+// Enhanced Scroll Animations
+const enhancedObserverOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -100px 0px'
+};
+
+const scrollObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('fade-in-up');
+            // Add staggered animation for grids
+            if (entry.target.parentElement.classList.contains('features-grid') ||
+                entry.target.parentElement.classList.contains('testimonials-grid')) {
+                const siblings = Array.from(entry.target.parentElement.children);
+                const index = siblings.indexOf(entry.target);
+                entry.target.style.animationDelay = `${index * 0.1}s`;
+            }
+        }
+    });
+}, enhancedObserverOptions);
+
+// Observe elements for enhanced animations
+document.addEventListener('DOMContentLoaded', () => {
+    const animateElements = document.querySelectorAll(
+        '.feature-card, .testimonial-card, .faq-item, .about-text, .about-image'
+    );
+    animateElements.forEach(el => scrollObserver.observe(el));
+});
+
+// Enhanced Header Scroll Effect with Professional Touch
+let lastScrollY = window.scrollY;
+window.addEventListener('scroll', () => {
+    const header = document.querySelector('.header');
+    const currentScrollY = window.scrollY;
+    
+    if (currentScrollY > 100) {
+        header.style.background = 'rgba(255, 255, 255, 0.98)';
+        header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.15)';
+        
+        // Hide header when scrolling down, show when scrolling up
+        if (currentScrollY > lastScrollY && currentScrollY > 200) {
+            header.style.transform = 'translateY(-100%)';
+        } else {
+            header.style.transform = 'translateY(0)';
+        }
+    } else {
+        header.style.background = 'rgba(255, 255, 255, 0.95)';
+        header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+        header.style.transform = 'translateY(0)';
+    }
+    
+    lastScrollY = currentScrollY;
+});
+
+// Professional Image Lazy Loading
+document.addEventListener('DOMContentLoaded', () => {
+    const images = document.querySelectorAll('img[data-src]');
+    
+    const imageObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const img = entry.target;
+                img.src = img.dataset.src;
+                img.classList.remove('lazy');
+                imageObserver.unobserve(img);
+            }
+        });
+    });
+    
+    images.forEach(img => imageObserver.observe(img));
+});
+
+// Enhanced Tour Booking with Professional Messaging
+function createProfessionalBookingMessage(tourTitle, isPrivate = false) {
+    const currentDate = new Date().toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+    });
+    
+    let message = `🌟 *Expediciones Nueva Aventura - Tour Inquiry*\n\n`;
+    message += `📅 *Date of Inquiry:* ${currentDate}\n`;
+    message += `🎯 *Tour of Interest:* ${tourTitle}\n\n`;
+    
+    if (isPrivate) {
+        message += `I'm interested in a private tour experience. Could you please provide:\n\n`;
+        message += `💰 *Pricing Information:*\n`;
+        message += `• Cost for private group\n`;
+        message += `• Customization options available\n`;
+        message += `• Payment methods accepted\n\n`;
+    } else {
+        message += `I would like to learn more about this tour. Please provide:\n\n`;
+        message += `📋 *Tour Details:*\n`;
+        message += `• Available departure dates\n`;
+        message += `• Group size and current availability\n`;
+        message += `• Detailed itinerary\n\n`;
+        message += `💰 *Pricing & Booking:*\n`;
+        message += `• Cost per person\n`;
+        message += `• What's included/excluded\n`;
+        message += `• Booking requirements\n\n`;
+    }
+    
+    message += `🛡️ *Additional Information:*\n`;
+    message += `• Safety measures and certifications\n`;
+    message += `• Cancellation policy\n`;
+    message += `• Recommended items to bring\n\n`;
+    message += `Thank you for your time! Looking forward to an amazing adventure! 🚙✨`;
+    
+    return message;
+}
+
+// Professional Notification System
+function showProfessionalNotification(title, message, type = 'info', duration = 5000) {
+    const notification = document.createElement('div');
+    notification.className = `professional-notification notification-${type}`;
+    
+    const icons = {
+        success: '✅',
+        error: '❌',
+        warning: '⚠️',
+        info: 'ℹ️'
+    };
+    
+    notification.innerHTML = `
+        <div class="notification-header">
+            <span class="notification-icon">${icons[type]}</span>
+            <h4>${title}</h4>
+            <button class="notification-close">×</button>
+        </div>
+        <p>${message}</p>
+    `;
+    
+    // Professional styling
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        width: 350px;
+        background: white;
+        border-left: 4px solid ${type === 'success' ? '#27ae60' : type === 'error' ? '#e74c3c' : '#3498db'};
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        z-index: 10000;
+        transform: translateX(400px);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        font-family: 'Poppins', sans-serif;
+    `;
+    
+    // Style notification content
+    const header = notification.querySelector('.notification-header');
+    header.style.cssText = `
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 15px 15px 10px;
+        border-bottom: 1px solid #eee;
+    `;
+    
+    const closeBtn = notification.querySelector('.notification-close');
+    closeBtn.style.cssText = `
+        margin-left: auto;
+        background: none;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+        color: #666;
+        padding: 0;
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    `;
+    
+    const messageP = notification.querySelector('p');
+    messageP.style.cssText = `
+        padding: 10px 15px 15px;
+        margin: 0;
+        color: #555;
+        line-height: 1.5;
+    `;
+    
+    document.body.appendChild(notification);
+    
+    // Animate in
+    setTimeout(() => {
+        notification.style.transform = 'translateX(0)';
+    }, 100);
+    
+    // Close functionality
+    closeBtn.addEventListener('click', () => {
+        closeNotification(notification);
+    });
+    
+    // Auto close
+    setTimeout(() => {
+        closeNotification(notification);
+    }, duration);
+}
+
+function closeNotification(notification) {
+    notification.style.transform = 'translateX(400px)';
+    setTimeout(() => {
+        if (notification.parentNode) {
+            notification.parentNode.removeChild(notification);
+        }
+    }, 300);
+}
+
+// Enhanced Performance Monitoring
+document.addEventListener('DOMContentLoaded', () => {
+    // Monitor page load performance
+    window.addEventListener('load', () => {
+        const loadTime = performance.now();
+        if (loadTime > 3000) {
+            console.warn('Page load time is slow:', loadTime, 'ms');
+        }
+        
+        // Log successful load
+        console.log('Website loaded successfully in', Math.round(loadTime), 'ms');
+    });
+    
+    // Monitor scroll performance
+    let scrollTimeout;
+    window.addEventListener('scroll', () => {
+        clearTimeout(scrollTimeout);
+        scrollTimeout = setTimeout(() => {
+            // Scroll performance optimizations can be added here
+        }, 16); // ~60fps
+    });
+});
+
+// Professional Error Handling
+window.addEventListener('error', (e) => {
+    console.error('Website Error:', e.message, 'at', e.filename, ':', e.lineno);
+    
+    // Don't show error notifications to users in production
+    if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+        showProfessionalNotification(
+            'Development Error',
+            'Check console for details',
+            'error'
+        );
+    }
+});
+
+// Enhanced Analytics Tracking (placeholder for future implementation)
+function trackUserInteraction(action, category, label) {
+    // This would integrate with Google Analytics or similar
+    console.log('User Interaction:', {
+        action,
+        category,
+        label,
+        timestamp: new Date().toISOString()
+    });
+}
+
+// Track booking attempts
+document.addEventListener('click', (e) => {
+    if (e.target.classList.contains('tour-book-btn') || 
+        e.target.textContent.includes('Book') ||
+        e.target.textContent.includes('Quote')) {
+        trackUserInteraction('book_tour', 'engagement', 'tour_booking_attempt');
+    }
+});

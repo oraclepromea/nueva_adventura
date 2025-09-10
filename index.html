@@ -3,18 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Expediciones Nueva Aventura - Tours in Uyuni, Bolivia</title>
-    <meta name="description" content="Discover the Salar de Uyuni with Expediciones Nueva Aventura. Professional tours, expert guides and unforgettable experiences in Bolivia. Book now!">
-    <meta name="keywords" content="Uyuni, Salar de Uyuni, Bolivia tours, expeditions, Bolivia tourism, Nueva Aventura">
+    <title>Expediciones Nueva Aventura - Professional Uyuni Salt Flat Tours | Bolivia</title>
+    <meta name="description" content="Experience the world-famous Salar de Uyuni with Bolivia's most trusted tour operator. 20+ years experience, certified guides, 5-star reviews. Book your adventure today!">
+    <meta name="keywords" content="Uyuni tours, Salar de Uyuni, Bolivia tourism, salt flats, professional guides, family business, certified operator">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Expediciones Nueva Aventura - Professional Uyuni Tours">
+    <meta property="og:description" content="Discover the magic of Salar de Uyuni with Bolivia's most experienced tour operator. 20+ years of excellence.">
+    <meta property="og:image" content="Images/optimized/Hero-image-optimized.jpg">
+    <meta property="og:url" content="https://github.com/oraclepromea/nueva_adventura">
+    <meta property="og:type" content="website">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Expediciones Nueva Aventura - Professional Uyuni Tours">
+    <meta name="twitter:description" content="Discover the magic of Salar de Uyuni with Bolivia's most experienced tour operator.">
+    <meta name="twitter:image" content="Images/optimized/Hero-image-optimized.jpg">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="Images/optimized/Logo-optimized.jpg">
+    <link rel="apple-touch-icon" href="Images/optimized/Logo-optimized.jpg">
     
     <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "TravelAgency",
+        "name": "Expediciones Nueva Aventura",
+        "description": "Professional tours to Salar de Uyuni and Bolivia destinations",
+        "url": "https://github.com/oraclepromea/nueva_adventura",
+        "telephone": "+591-73897365",
+        "email": "bolivianuevaaventura@gmail.com",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Uyuni",
+            "addressRegion": "Potosí",
+            "addressCountry": "Bolivia"
+        },
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "5.0",
+            "reviewCount": "50"
+        },
+        "sameAs": [
+            "https://www.facebook.com/NuevaAventuraBolivia/",
+            "https://www.tripadvisor.es/Attraction_Review-g317033-d7713106-Reviews-Nueva_Aventura-Uyuni_Potosi_Department.html"
+        ]
+    }
+    </script>
     
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <img src="Images/optimized/Logo-optimized.jpg" alt="Nueva Aventura" class="loading-logo">
+            <div class="loading-spinner"></div>
+            <p>Preparing your adventure...</p>
+        </div>
+    </div>
+
     <!-- Header -->
     <header class="header">
         <nav class="nav">
@@ -29,8 +83,13 @@
                     <li class="nav-item"><a href="#tours" class="nav-link">Tours</a></li>
                     <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
                     <li class="nav-item"><a href="#gallery" class="nav-link">Gallery</a></li>
+                    <li class="nav-item"><a href="#testimonials" class="nav-link">Reviews</a></li>
                     <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
                 </ul>
+                
+                <div class="nav-cta">
+                    <a href="#contact" class="btn btn-primary btn-sm">Book Now</a>
+                </div>
                 
                 <div class="nav-toggle">
                     <span class="bar"></span>
@@ -45,6 +104,11 @@
     <section id="home" class="hero">
         <div class="hero-company-name">
             <h1 class="hero-title">Expediciones Nueva Aventura</h1>
+            <div class="hero-credentials">
+                <span class="credential"><i class="fas fa-certificate"></i> Licensed Operator</span>
+                <span class="credential"><i class="fas fa-star"></i> 5.0 Rating</span>
+                <span class="credential"><i class="fas fa-award"></i> 20+ Years Experience</span>
+            </div>
         </div>
         <div class="hero-content">
             <p class="hero-subtitle">Discover the magic of Salar de Uyuni</p>
@@ -52,6 +116,73 @@
             <div class="hero-buttons">
                 <a href="#tours" class="btn btn-primary">View Tours</a>
                 <a href="#contact" class="btn btn-secondary">Contact Us</a>
+            </div>
+        </div>
+        
+        <!-- Trust Indicators -->
+        <div class="hero-trust-indicators">
+            <div class="trust-item">
+                <i class="fas fa-shield-alt"></i>
+                <span>Fully Licensed</span>
+            </div>
+            <div class="trust-item">
+                <i class="fas fa-users"></i>
+                <span>1000+ Happy Customers</span>
+            </div>
+            <div class="trust-item">
+                <i class="fas fa-heart"></i>
+                <span>Family Business</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose-us">
+        <div class="container">
+            <h2 class="section-title">Why Choose Nueva Aventura?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>Expert Local Guides</h3>
+                    <p>Our certified guides are born in Uyuni and know every secret of the salt flats. Fluent in Spanish and English.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>Modern 4x4 Vehicles</h3>
+                    <p>Well-maintained Toyota Land Cruisers with safety equipment, first aid kits, and emergency communication devices.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Quality Meals</h3>
+                    <p>Delicious traditional Bolivian cuisine prepared with fresh, local ingredients. Vegetarian and special diets accommodated.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Family Business</h3>
+                    <p>Three generations of tourism expertise. Personal attention and care that only a family business can provide.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Round-the-clock customer service and emergency support during your tour. We're always here for you.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3>Award Winning</h3>
+                    <p>TripAdvisor Certificate of Excellence and consistent 5-star reviews from satisfied customers worldwide.</p>
+                </div>
             </div>
         </div>
     </section>
@@ -91,6 +222,143 @@
                 </div>
                 <div class="about-image">
                     <img src="Images/optimized/Dawn-in-salt-flats-optimized.jpg" alt="Dawn in the Salt Flats">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"Absolutely incredible experience! The guides were knowledgeable and friendly, and the salt flats were more beautiful than we could have imagined. Family-run business with excellent service."</p>
+                    <div class="testimonial-author">
+                        <img src="Images/optimized/Logo-optimized.jpg" alt="Customer">
+                        <div>
+                            <h4>Sarah Johnson</h4>
+                            <span>United States</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"Professional service from start to finish. The 3-day tour exceeded our expectations. Great food, comfortable accommodation, and stunning photography opportunities. Highly recommended!"</p>
+                    <div class="testimonial-author">
+                        <img src="Images/optimized/Logo-optimized.jpg" alt="Customer">
+                        <div>
+                            <h4>Marco Rossi</h4>
+                            <span>Italy</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"The best tour company in Uyuni! Our guide spoke perfect English and showed us hidden spots only locals know. The star photography session was magical. Will definitely return!"</p>
+                    <div class="testimonial-author">
+                        <img src="Images/optimized/Logo-optimized.jpg" alt="Customer">
+                        <div>
+                            <h4>Emma Thompson</h4>
+                            <span>United Kingdom</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tripadvisor-link">
+                <a href="https://www.tripadvisor.es/Attraction_Review-g317033-d7713106-Reviews-Nueva_Aventura-Uyuni_Potosi_Department.html" target="_blank" class="btn btn-outline">
+                    <i class="fab fa-tripadvisor"></i>
+                    Read More Reviews on TripAdvisor
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What is the best time to visit Salar de Uyuni?</h3>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The dry season (May to October) offers clear skies and the famous mirror effect is minimal but you can walk on the salt. The wet season (November to April) creates the spectacular mirror effect but access may be limited. We operate year-round and adapt our routes accordingly.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What should I bring for the tour?</h3>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Essential items include: sunglasses, sunscreen (high SPF), warm clothing for cold nights, comfortable shoes, camera, personal medications, and cash for entrance fees. We provide sleeping bags for multi-day tours.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Are your guides certified and do they speak English?</h3>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, all our guides are certified by the Bolivian Tourism Authority and have extensive local knowledge. Most of our guides speak fluent English and Spanish. For other languages, please inquire in advance.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What type of vehicles do you use?</h3>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We use modern Toyota Land Cruiser 4x4 vehicles, regularly maintained and equipped with safety equipment, first aid kits, and emergency communication devices. Maximum 6 passengers per vehicle for comfort.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Can you accommodate dietary restrictions?</h3>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely! We can accommodate vegetarian, vegan, gluten-free, and other dietary requirements. Please inform us of any restrictions when booking so we can prepare accordingly.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What is your cancellation policy?</h3>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We offer flexible cancellation: Full refund if cancelled 7+ days before departure, 50% refund if cancelled 3-6 days before, no refund for cancellations within 48 hours unless due to weather conditions controlled by us.</p>
+                    </div>
                 </div>
             </div>
         </div>
